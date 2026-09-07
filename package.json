@@ -16,6 +16,7 @@
     "@astrojs/rss": "^4.0.12",
     "@astrojs/sitemap": "^3.7.4",
     "astro": "^5.13.5",
+    "mermaid": "^11.17.2",
     "typescript": "^5.9.2"
   }
 }

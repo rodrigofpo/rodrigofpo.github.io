@@ -312,6 +312,75 @@ img, svg, picture, video {
     border-radius: 8px
 }
 
+.prose .mermaid-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    margin: 40px 0;
+    padding: 24px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    overflow-x: auto;
+    box-sizing: border-box
+}
+
+.prose .mermaid-wrapper svg {
+    max-width: 100%;
+    height: auto
+}
+
+.prose table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    margin: 40px 0;
+    font-family: var(--sans), sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    overflow: hidden;
+    background: var(--bg)
+}
+
+.prose th {
+    background: var(--surface);
+    color: var(--text);
+    font-weight: 600;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: .08em;
+    text-align: left;
+    padding: 14px 18px;
+    border-bottom: 1px solid var(--line)
+}
+
+.prose td {
+    padding: 14px 18px;
+    color: var(--text);
+    border-bottom: 1px solid var(--line);
+    vertical-align: middle
+}
+
+.prose tbody tr:last-child td {
+    border-bottom: none
+}
+
+.prose tbody tr:nth-child(even) {
+    background: color-mix(in srgb, var(--surface) 35%, transparent)
+}
+
+.prose tbody tr:hover {
+    background: color-mix(in srgb, var(--surface) 75%, transparent)
+}
+
+.prose td code {
+    font-size: 13px;
+    white-space: nowrap
+}
+
 @media (max-width: 720px) {
     .shell {
         width: min(100% - 32px, 1180px)
@@ -374,6 +443,12 @@ img, svg, picture, video {
 
     .article-meta {
         flex-wrap: wrap
+    }
+
+    .prose table {
+        display: block;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch
     }
 }
 
