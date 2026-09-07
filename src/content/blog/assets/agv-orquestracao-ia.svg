@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc" style="color-scheme:light dark">
+  <title id="title">Orquestração humana das ferramentas de IA</title><desc id="desc">Rodrigo conduz o processo e usa Claude, Codex e Gemini em papéis diferentes.</desc>
+  <style>.fill-accent{fill:#527800}
+.fill-bg{fill:#f5f6ef}
+.fill-text{fill:#161810}
+.fill-muted{fill:#62675a}
+.fill-surface{fill:#e9ecdf}
+.stroke-line{stroke:#cdd2c2}
+.fill-feature{fill:#b7e842}
+.stroke-accent{stroke:#527800}
+.stroke-ink{stroke:#10110e}
+.fill-ink{fill:#10110e}
+@media (prefers-color-scheme:dark){
+.fill-accent{fill:#c9ff4a}
+.fill-bg{fill:#11120f}
+.fill-text{fill:#f2f0e8}
+.fill-muted{fill:#a3a49a}
+.fill-surface{fill:#191a16}
+.stroke-line{stroke:#30312b}
+.fill-feature{fill:#d2ff63}
+.stroke-accent{stroke:#c9ff4a}
+.stroke-ink{stroke:#10110e}
+.fill-ink{fill:#10110e}
+}</style><defs><marker id="a" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M0 0l12 6-12 6z" fill="#527800" class="fill-accent" /></marker></defs>
+  <rect width="1600" height="900" rx="0" fill="#f5f6ef" class="fill-bg" />
+  <text x="90" y="100" font-family="Instrument Serif, Georgia, serif" font-size="52" font-weight="400" fill="#161810" class="fill-text">IA dentro do processo, não no comando do projeto</text>
+  <text x="90" y="145" font-family="DM Sans, Arial, sans-serif" font-size="23" fill="#62675a" class="fill-muted">Rodrigo define, decide, revisa, testa, valida e publica.</text>
+  <g font-family="DM Sans, Arial, sans-serif">
+    <rect x="580" y="200" width="440" height="175" rx="12" fill="#b7e842" stroke="#cdd2c2" stroke-width="3" class="fill-feature stroke-line" />
+    <circle cx="665" cy="287" r="48" fill="#b7e842" class="fill-feature" /><path d="M642 290l17 17 34-42" fill="none" stroke="#10110e" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" class="stroke-ink" />
+    <text x="740" y="270" font-size="34" font-weight="600" fill="#10110e" class="fill-ink">Rodrigo</text><text x="740" y="310" font-size="20" fill="#10110e" class="fill-ink"><tspan x="740" dy="-8">problema · decisões</tspan><tspan x="740" dy="28">responsabilidade</tspan></text>
+    <g transform="translate(100 560)"><rect width="400" height="190" rx="10" fill="#e9ecdf" stroke="#cdd2c2" stroke-width="3" class="fill-surface stroke-line" /><text x="35" y="60" font-size="30" font-weight="600" fill="#161810" class="fill-text">Claude free</text><text x="35" y="104" font-size="21" fill="#62675a" class="fill-muted"><tspan x="35">pesquisa · planejamento</tspan><tspan x="35" dy="32">decomposição · instruções</tspan></text></g>
+    <g transform="translate(600 560)"><rect width="400" height="190" rx="10" fill="#e9ecdf" stroke="#cdd2c2" stroke-width="3" class="fill-surface stroke-line" /><text x="35" y="60" font-size="30" font-weight="600" fill="#161810" class="fill-text">Codex</text><text x="35" y="104" font-size="21" fill="#62675a" class="fill-muted"><tspan x="35">execução das etapas</tspan><tspan x="35" dy="32">durante o período de teste</tspan></text></g>
+    <g transform="translate(1100 560)"><rect width="400" height="190" rx="10" fill="#e9ecdf" stroke="#cdd2c2" stroke-width="3" class="fill-surface stroke-line" /><text x="35" y="60" font-size="30" font-weight="600" fill="#161810" class="fill-text">Gemini 3.7 Flash</text><text x="35" y="104" font-size="21" fill="#62675a" class="fill-muted"><tspan x="35">pequenos ajustes na</tspan><tspan x="35" dy="32">verificação de versão</tspan><tspan x="35" dy="32">via Antigravity / IntelliJ</tspan></text></g>
+  </g>
+  <g stroke="#527800" stroke-width="5" fill="none" marker-end="url(#a)" class="stroke-accent"><path d="M680 390C600 455 350 455 300 540" /><path d="M800 390v150" /><path d="M920 390c80 65 330 65 380 150" /></g>
+  <path d="M300 770C400 845 1190 845 1300 770" fill="none" stroke="#cdd2c2" stroke-width="3" stroke-dasharray="10 12" class="stroke-line" />
+  <text x="800" y="848" text-anchor="middle" font-family="DM Sans, Arial, sans-serif" font-size="21" fill="#62675a" class="fill-muted">resultados retornam para revisão e validação humana</text>
+</svg>

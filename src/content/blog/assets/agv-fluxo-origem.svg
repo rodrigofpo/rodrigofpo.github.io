@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="720" viewBox="0 0 1600 720" role="img" aria-labelledby="title desc" style="color-scheme:light dark">
+  <title id="title">Do problema observado ao AGV</title><desc id="desc">Fluxo entre instalação no Fedora, investigação comunitária, packaged-gravity e criação do AGV.</desc>
+  <style>.fill-accent{fill:#527800}
+.fill-bg{fill:#f5f6ef}
+.fill-text{fill:#161810}
+.fill-muted{fill:#62675a}
+.fill-surface{fill:#e9ecdf}
+.stroke-line{stroke:#cdd2c2}
+.fill-feature{fill:#b7e842}
+.fill-ink{fill:#10110e}
+.stroke-accent{stroke:#527800}
+@media (prefers-color-scheme:dark){
+.fill-accent{fill:#c9ff4a}
+.fill-bg{fill:#11120f}
+.fill-text{fill:#f2f0e8}
+.fill-muted{fill:#a3a49a}
+.fill-surface{fill:#191a16}
+.stroke-line{stroke:#30312b}
+.fill-feature{fill:#d2ff63}
+.fill-ink{fill:#10110e}
+.stroke-accent{stroke:#c9ff4a}
+}</style><defs><marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M0 0l12 6-12 6z" fill="#527800" class="fill-accent" /></marker></defs>
+  <rect width="1600" height="720" rx="0" fill="#f5f6ef" class="fill-bg" />
+  <text x="100" y="105" fill="#161810" font-family="Instrument Serif, Georgia, serif" font-size="52" font-weight="400" class="fill-text">Do problema real à ferramenta</text>
+  <text x="100" y="150" fill="#62675a" font-family="DM Sans, Arial, sans-serif" font-size="23" class="fill-muted">Cada passo responde a “qual problema isso resolve?”</text>
+  <g font-family="DM Sans, Arial, sans-serif">
+    <g transform="translate(80 250)"><rect width="300" height="260" rx="10" fill="#e9ecdf" stroke="#cdd2c2" stroke-width="2" class="fill-surface stroke-line" /><circle cx="52" cy="52" r="24" fill="#b7e842" class="fill-feature" /><text x="52" y="60" text-anchor="middle" font-size="24" font-weight="600" fill="#10110e" class="fill-ink">1</text><text x="34" y="112" font-size="27" font-weight="600" fill="#161810" class="fill-text">Problema</text><text x="34" y="155" font-size="20" fill="#62675a" class="fill-muted"><tspan x="34">Fedora 44 + RPM/DNF</tspan><tspan x="34" dy="31">instalam a versão 1.23.2</tspan><tspan x="34" dy="31">quando há versões mais</tspan><tspan x="34" dy="31">recentes por outros canais</tspan></text></g>
+    <g transform="translate(450 250)"><rect width="300" height="260" rx="10" fill="#e9ecdf" stroke="#cdd2c2" stroke-width="2" class="fill-surface stroke-line" /><circle cx="52" cy="52" r="24" fill="#b7e842" class="fill-feature" /><text x="52" y="60" text-anchor="middle" font-size="24" font-weight="600" fill="#10110e" class="fill-ink">2</text><text x="34" y="112" font-size="27" font-weight="600" fill="#161810" class="fill-text">Investigação</text><text x="34" y="155" font-size="20" fill="#62675a" class="fill-muted"><tspan x="34">Observação local + relatos</tspan><tspan x="34" dy="31">da comunidade; sem atribuir</tspan><tspan x="34" dy="31">ao Google um abandono</tspan><tspan x="34" dy="31">não anunciado oficialmente</tspan></text></g>
+    <g transform="translate(820 250)"><rect width="300" height="260" rx="10" fill="#e9ecdf" stroke="#cdd2c2" stroke-width="2" class="fill-surface stroke-line" /><circle cx="52" cy="52" r="24" fill="#b7e842" class="fill-feature" /><text x="52" y="60" text-anchor="middle" font-size="24" font-weight="600" fill="#10110e" class="fill-ink">3</text><text x="34" y="112" font-size="27" font-weight="600" fill="#161810" class="fill-text">packaged-gravity</text><text x="34" y="155" font-size="20" fill="#62675a" class="fill-muted"><tspan x="34">Reuso do empacotador</tspan><tspan x="34" dy="31">open source para gerar</tspan><tspan x="34" dy="31">pacotes RPM e DEB a</tspan><tspan x="34" dy="31">partir dos tarballs</tspan></text></g>
+    <g transform="translate(1190 250)"><rect width="330" height="260" rx="10" fill="#e9ecdf" stroke="#cdd2c2" stroke-width="3" class="fill-surface stroke-line" /><circle cx="52" cy="52" r="24" fill="#b7e842" class="fill-feature" /><text x="52" y="60" text-anchor="middle" font-size="24" font-weight="600" fill="#10110e" class="fill-ink">4</text><text x="34" y="112" font-size="31" font-weight="600" fill="#161810" class="fill-text">AGV</text><text x="34" y="155" font-size="20" fill="#62675a" class="fill-muted"><tspan x="34">Orquestra instalação,</tspan><tspan x="34" dy="31">atualização, status e</tspan><tspan x="34" dy="31">remoção de IDE, CLI e SDK</tspan></text></g>
+  </g>
+  <g stroke="#527800" stroke-width="5" fill="none" marker-end="url(#arrow)" class="stroke-accent"><path d="M390 380h45" /><path d="M760 380h45" /><path d="M1130 380h45" /></g>
+  <text x="800" y="635" text-anchor="middle" fill="#62675a" font-family="DM Sans, Arial, sans-serif" font-size="21" class="fill-muted">observar → investigar → reutilizar → orquestrar</text>
+</svg>

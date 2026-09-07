@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc" style="color-scheme:light dark">
+  <title id="title">Estratégias distintas e contrato comum do AGV</title><desc id="desc">IDE, CLI e SDK usam estratégias diferentes, mas oferecem o mesmo contrato de operações no AGV.</desc>
+  <style>.fill-accent{fill:#527800}
+.fill-bg{fill:#f5f6ef}
+.fill-text{fill:#161810}
+.fill-muted{fill:#62675a}
+.fill-surface{fill:#e9ecdf}
+.stroke-line{stroke:#cdd2c2}
+.stroke-accent{stroke:#527800}
+.fill-feature{fill:#b7e842}
+.fill-ink{fill:#10110e}
+@media (prefers-color-scheme:dark){
+.fill-accent{fill:#c9ff4a}
+.fill-bg{fill:#11120f}
+.fill-text{fill:#f2f0e8}
+.fill-muted{fill:#a3a49a}
+.fill-surface{fill:#191a16}
+.stroke-line{stroke:#30312b}
+.stroke-accent{stroke:#c9ff4a}
+.fill-feature{fill:#d2ff63}
+.fill-ink{fill:#10110e}
+}</style><defs><marker id="a" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M0 0l12 6-12 6z" fill="#527800" class="fill-accent" /></marker></defs>
+  <rect width="1600" height="900" rx="0" fill="#f5f6ef" class="fill-bg" />
+  <text x="90" y="100" font-family="Instrument Serif, Georgia, serif" font-size="52" font-weight="400" fill="#161810" class="fill-text">Distribuições diferentes, uma interface previsível</text>
+  <text x="90" y="145" font-family="DM Sans, Arial, sans-serif" font-size="23" fill="#62675a" class="fill-muted">O AGV preserva as particularidades sem expô-las como complexidade para quem usa.</text>
+  <g font-family="DM Sans, Arial, sans-serif">
+    <g transform="translate(80 250)"><rect width="300" height="130" rx="10" fill="#e9ecdf" stroke="#cdd2c2" stroke-width="3" class="fill-surface stroke-line" /><text x="150" y="58" text-anchor="middle" font-size="31" font-weight="600" fill="#161810" class="fill-text">IDE</text><text x="150" y="96" text-anchor="middle" font-size="20" fill="#62675a" class="fill-muted">tarball Electron</text></g>
+    <g transform="translate(80 440)"><rect width="300" height="130" rx="10" fill="#e9ecdf" stroke="#cdd2c2" stroke-width="3" class="fill-surface stroke-line" /><text x="150" y="58" text-anchor="middle" font-size="31" font-weight="600" fill="#161810" class="fill-text">CLI</text><text x="150" y="96" text-anchor="middle" font-size="20" fill="#62675a" class="fill-muted">binário Go</text></g>
+    <g transform="translate(80 630)"><rect width="300" height="130" rx="10" fill="#e9ecdf" stroke="#cdd2c2" stroke-width="3" class="fill-surface stroke-line" /><text x="150" y="58" text-anchor="middle" font-size="31" font-weight="600" fill="#161810" class="fill-text">SDK</text><text x="150" y="96" text-anchor="middle" font-size="20" fill="#62675a" class="fill-muted">pacote Python</text></g>
+    <g transform="translate(560 250)"><rect width="430" height="130" rx="10" fill="#e9ecdf" class="fill-surface" /><text x="215" y="55" text-anchor="middle" font-size="27" font-weight="600" fill="#161810" class="fill-text">Empacotamento nativo</text><text x="215" y="94" text-anchor="middle" font-size="20" fill="#62675a" class="fill-muted">packaged-gravity → RPM / DEB</text></g>
+    <g transform="translate(560 440)"><rect width="430" height="130" rx="10" fill="#e9ecdf" class="fill-surface" /><text x="215" y="55" text-anchor="middle" font-size="27" font-weight="600" fill="#161810" class="fill-text">Instalador da CLI</text><text x="215" y="94" text-anchor="middle" font-size="20" fill="#62675a" class="fill-muted">fluxo específico do produto</text></g>
+    <g transform="translate(560 630)"><rect width="430" height="130" rx="10" fill="#e9ecdf" class="fill-surface" /><text x="215" y="55" text-anchor="middle" font-size="27" font-weight="600" fill="#161810" class="fill-text">Ambiente Python</text><text x="215" y="94" text-anchor="middle" font-size="20" fill="#62675a" class="fill-muted">distribuição via PyPI</text></g>
+    <rect x="1190" y="315" width="330" height="380" rx="12" fill="#b7e842" class="fill-feature" />
+    <text x="1355" y="380" text-anchor="middle" font-size="34" font-weight="600" fill="#10110e" class="fill-ink">Contrato AGV</text>
+    <g font-size="23" font-weight="600" text-anchor="middle"><rect x="1240" y="420" width="230" height="54" rx="12" fill="#e9ecdf" class="fill-surface" /><text x="1355" y="455" fill="#161810" class="fill-text">install</text><rect x="1240" y="490" width="230" height="54" rx="12" fill="#e9ecdf" class="fill-surface" /><text x="1355" y="525" fill="#161810" class="fill-text">update</text><rect x="1240" y="560" width="230" height="54" rx="12" fill="#e9ecdf" class="fill-surface" /><text x="1355" y="595" fill="#161810" class="fill-text">status</text><rect x="1240" y="630" width="230" height="54" rx="12" fill="#e9ecdf" class="fill-surface" /><text x="1355" y="665" fill="#161810" class="fill-text">uninstall</text></g>
+  </g>
+  <g stroke="#527800" stroke-width="5" fill="none" marker-end="url(#a)" class="stroke-accent"><path d="M395 315h145" /><path d="M395 505h145" /><path d="M395 695h145" /><path d="M1010 315c80 0 100 95 160 135" /><path d="M1010 505h160" /><path d="M1010 695c80 0 100-95 160-135" /></g>
+  <text x="775" y="825" text-anchor="middle" font-family="DM Sans, Arial, sans-serif" font-size="21" fill="#62675a" class="fill-muted">particularidades isoladas → operações consistentes</text>
+</svg>

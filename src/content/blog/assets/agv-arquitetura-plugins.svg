@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc" style="color-scheme:light dark">
+  <title id="title">Arquitetura de plugins do AGV</title><desc id="desc">O núcleo do AGV encaminha comandos aos plugins de IDE, CLI e SDK.</desc>
+  <style>.fill-accent{fill:#527800}
+.fill-bg{fill:#f5f6ef}
+.fill-text{fill:#161810}
+.fill-muted{fill:#62675a}
+.fill-surface{fill:#e9ecdf}
+.stroke-line{stroke:#cdd2c2}
+.fill-feature{fill:#b7e842}
+.stroke-accent{stroke:#527800}
+.fill-ink{fill:#10110e}
+@media (prefers-color-scheme:dark){
+.fill-accent{fill:#c9ff4a}
+.fill-bg{fill:#11120f}
+.fill-text{fill:#f2f0e8}
+.fill-muted{fill:#a3a49a}
+.fill-surface{fill:#191a16}
+.stroke-line{stroke:#30312b}
+.fill-feature{fill:#d2ff63}
+.stroke-accent{stroke:#c9ff4a}
+.fill-ink{fill:#10110e}
+}</style><defs><marker id="a" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M0 0l12 6-12 6z" fill="#527800" class="fill-accent" /></marker></defs>
+  <rect width="1600" height="900" rx="0" fill="#f5f6ef" class="fill-bg" />
+  <text x="90" y="100" font-family="Instrument Serif, Georgia, serif" font-size="52" font-weight="400" fill="#161810" class="fill-text">Core pequeno, variações nos plugins</text>
+  <text x="90" y="145" font-family="DM Sans, Arial, sans-serif" font-size="23" fill="#62675a" class="fill-muted">O núcleo conhece o contrato; cada plugin conhece seu produto.</text>
+  <g font-family="DM Sans, Arial, sans-serif">
+    <rect x="540" y="225" width="520" height="250" rx="12" fill="#b7e842" class="fill-feature" />
+    <text x="800" y="285" text-anchor="middle" font-size="35" font-weight="600" fill="#10110e" class="fill-ink">Core AGV</text>
+    <text x="800" y="330" text-anchor="middle" font-size="21" fill="#10110e" class="fill-ink">interpreta produto + ação</text>
+    <g font-size="19" font-weight="600"><rect x="600" y="370" width="170" height="54" rx="12" fill="#e9ecdf" class="fill-surface" /><text x="685" y="404" text-anchor="middle" fill="#161810" class="fill-text">descobre plugin</text><rect x="790" y="370" width="210" height="54" rx="12" fill="#e9ecdf" class="fill-surface" /><text x="895" y="404" text-anchor="middle" fill="#161810" class="fill-text">encaminha operação</text></g>
+    <g><rect x="100" y="650" width="400" height="150" rx="10" fill="#e9ecdf" stroke="#cdd2c2" stroke-width="3" class="fill-surface stroke-line" /><circle cx="155" cy="705" r="28" fill="#b7e842" class="fill-feature" /><text x="200" y="700" font-size="28" font-weight="600" fill="#161810" class="fill-text">Plugin IDE</text><text x="200" y="740" font-size="20" fill="#62675a" class="fill-muted">tarball → RPM/DEB</text><text x="200" y="771" font-size="18" fill="#62675a" class="fill-muted">extra: remove-legacy</text></g>
+    <g><rect x="600" y="650" width="400" height="150" rx="10" fill="#e9ecdf" stroke="#cdd2c2" stroke-width="3" class="fill-surface stroke-line" /><circle cx="655" cy="705" r="28" fill="#b7e842" class="fill-feature" /><text x="700" y="700" font-size="28" font-weight="600" fill="#161810" class="fill-text">Plugin CLI</text><text x="700" y="740" font-size="20" fill="#62675a" class="fill-muted">instalador próprio</text></g>
+    <g><rect x="1100" y="650" width="400" height="150" rx="10" fill="#e9ecdf" stroke="#cdd2c2" stroke-width="3" class="fill-surface stroke-line" /><circle cx="1155" cy="705" r="28" fill="#b7e842" class="fill-feature" /><text x="1200" y="700" font-size="28" font-weight="600" fill="#161810" class="fill-text">Plugin SDK</text><text x="1200" y="740" font-size="20" fill="#62675a" class="fill-muted">pacote Python / PyPI</text></g>
+  </g>
+  <g stroke="#527800" stroke-width="5" fill="none" marker-end="url(#a)" class="stroke-accent"><path d="M680 485C600 555 350 540 300 635" /><path d="M800 485v145" /><path d="M920 485c80 70 330 55 380 150" /></g>
+  <rect x="485" y="530" width="630" height="65" rx="12" fill="#e9ecdf" class="fill-surface" /><text x="800" y="571" text-anchor="middle" font-family="DM Sans, Arial, sans-serif" font-size="23" font-weight="600" fill="#161810" class="fill-text">install · update · status · uninstall</text>
+</svg>
