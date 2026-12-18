@@ -38,10 +38,10 @@
 </script>
 
 <style>
-  .theme-switcher { display: flex; padding: 3px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface) }
-  button { width: 30px; height: 28px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 999px; color: var(--muted); background: transparent; cursor: pointer }
+  .theme-switcher { display: flex; padding: 3px; border: 1px solid var(--line); border-radius: 3px; background: var(--bg) }
+  button { width: 30px; height: 28px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 2px; color: var(--muted); background: transparent; cursor: pointer }
   button:hover { color: var(--text) }
-  button[aria-pressed='true'] { color: var(--bg); background: var(--lime) }
-  button:focus-visible { outline: 2px solid var(--lime); outline-offset: 2px }
+  button[aria-pressed='true'] { color: var(--highlight); background: var(--surface) }
+  button:focus-visible { outline: 2px solid var(--highlight); outline-offset: 2px }
   svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round }
 </style>

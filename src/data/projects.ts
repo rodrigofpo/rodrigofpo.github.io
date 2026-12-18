@@ -4,8 +4,7 @@ export type Project = {
   tags: string[];
   href: string;
   status: string;
-  symbol: string;
-  variant: 'primary' | 'secondary';
+  icon: 'browser' | 'layers';
 };
 
 export const projects: Project[] = [
@@ -15,8 +14,7 @@ export const projects: Project[] = [
     tags: ['Astro', 'TypeScript', 'Design'],
     href: 'https://github.com/rodrigofpo/rodrigofpo.github.io',
     status: 'Em evolução',
-    symbol: 'r.',
-    variant: 'primary',
+    icon: 'browser',
   },
   {
     title: 'Próximo projeto',
@@ -24,7 +22,6 @@ export const projects: Project[] = [
     tags: ['Em breve'],
     href: '#contato',
     status: 'Em construção',
-    symbol: '→',
-    variant: 'secondary',
+    icon: 'layers',
   },
 ];

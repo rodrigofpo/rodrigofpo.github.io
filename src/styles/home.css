@@ -1,0 +1,51 @@
+.intro { border-bottom: 1px solid var(--line) }
+.intro-layout {
+  display: grid;
+  grid-template-columns: 1.18fr 1fr;
+  align-items: center;
+  gap: clamp(36px, 6vw, 100px);
+  padding-block: clamp(68px, 10vh, 128px) clamp(96px, 14vh, 172px);
+  min-height: min(900px, 100svh - var(--header-height));
+}
+.intro .kicker { margin-bottom: 32px }
+.intro h1 { font-size: clamp(64px, 8.35vw, 108px); line-height: .97 }
+.intro-description { max-width: 490px; text-wrap: pretty; color: var(--muted); font-size: 18px; line-height: 1.7; margin-bottom: 36px }
+.intro-actions { display: flex; align-items: center; gap: 28px; flex-wrap: wrap }
+.intro-actions .action { padding: 16px 24px }
+
+.section, .about { padding-block: var(--section-space) }
+.project-grid { display: grid; grid-template-columns: repeat(2, 1fr); border: 1px solid var(--line) }
+.journal { padding-bottom: 0; border-top: 1px solid var(--line) }
+.post-list { border-top: 1px solid var(--line) }
+.about-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: clamp(40px, 6vw, 90px) }
+.about-grid h2 { max-width: 13ch }
+.about-grid h2 span { display: block; color: var(--accent) }
+.about-grid > div { color: var(--muted); font-size: 18px; line-height: 1.75 }
+.about-grid p:last-child { margin: 0 }
+.contact {
+  background: var(--surface);
+  padding: clamp(60px, 8vw, 108px) 20px;
+  text-align: center;
+  margin-bottom: var(--section-space);
+  border: 1px solid var(--line);
+}
+.contact .kicker { justify-content: center }
+.contact .action { margin-top: 36px; padding: 16px 24px }
+
+@media (max-width: 880px) {
+  .intro-layout { grid-template-columns: 100%; gap: 60px; padding-block: 56px 84px; min-height: auto }
+  .intro h1 { font-size: min(15vw, 96px); margin-bottom: 26px; max-width: 6em }
+  .intro .kicker { margin-bottom: 24px }
+  .intro-description { font-size: 17px; margin-bottom: 28px }
+  .intro-actions { gap: 22px }
+  .intro-actions .action { padding: 15px 18px }
+  .project-grid, .about-grid { grid-template-columns: 1fr }
+  .about-grid { gap: 28px }
+  .about-grid h2 { max-width: none }
+  .about-grid > div { font-size: 17px }
+}
+@media (max-width: 380px) {
+  .intro-actions { gap: 16px }
+  .intro-actions .text-link { font-size: 14px }
+  .intro-actions .action, .contact .action { font-size: 11px; padding: 14px }
+}

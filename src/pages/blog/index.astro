@@ -11,13 +11,22 @@ const breadcrumbs = [{name: 'Início', path: '/'}, {name: 'Blog', path: '/blog/'
 <BaseLayout title="Blog — Rodrigo F. P. Oliveira"
             description="Artigos de Rodrigo F. P. Oliveira sobre desenvolvimento de software, tecnologia, decisões de projeto e aprendizados práticos."
             jsonLd={getBreadcrumbStructuredData(breadcrumbs)}>
-    <section class="page-intro shell">
-        <Breadcrumbs items={breadcrumbs}/>
-        <p class="kicker">Caderno de notas</p>
-        <h1>Ideias, descobertas<br/>e <em>coisas em construção.</em></h1>
-        <p>Textos sobre desenvolvimento, tecnologia e os aprendizados que aparecem no caminho.</p>
-    </section>
-    <section class="blog-index shell">
-        {posts.map((post, index) => <PostRow post={post} index={index} variant="complete" />)}
-    </section>
+  <section class="grid-bg">
+    <div class="shell page-intro">
+      <Breadcrumbs items={breadcrumbs}/>
+      <p class="kicker">Caderno de notas</p>
+      <h1 class="display-title">Ideias, descobertas e coisas <span>em construção.</span></h1>
+      <p class="lead">Textos sobre desenvolvimento, tecnologia e os aprendizados que aparecem no caminho.</p>
+    </div>
+  </section>
+  <section class="blog-index shell" aria-label="Artigos">
+    {posts.map((post, index) => <PostRow post={post} index={index} variant="complete" />)}
+  </section>
 </BaseLayout>
+
+<style>
+  .page-intro { padding-block: 40px var(--section-space) }
+  .kicker { margin-top: clamp(52px, 6vw, 80px) }
+  .lead { margin-bottom: 0 }
+  .blog-index { border-top: 1px solid var(--line); margin-bottom: var(--section-space) }
+</style>

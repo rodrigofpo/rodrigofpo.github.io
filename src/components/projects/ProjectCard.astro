@@ -6,31 +6,37 @@ const { project, index } = Astro.props;
 const external = project.href.startsWith('http');
 ---
 
-<a class="project-card" href={project.href} target={external ? '_blank' : undefined} rel={external ? 'noopener noreferrer' : undefined}>
-  <div class:list={['project-visual', project.variant]}>
-    <span class="project-number">{String(index + 1).padStart(2, '0')}</span>
-    <span class="project-status">{project.status}</span>
-    <strong>{project.symbol}</strong>
+<a href={project.href} target={external ? '_blank' : undefined} rel={external ? 'noopener noreferrer' : undefined}>
+  <div class="meta">
+    <span>{String(index + 1).padStart(2, '0')} / {project.status}</span>
+    <svg aria-hidden="true" viewBox="0 0 24 24">
+      <path d={external ? 'M5 19 19 5H5m14 0v14' : 'M12 3v18m-7-7 7 7 7-7'} />
+    </svg>
   </div>
-  <div class="project-copy">
-    <h3>{project.title}</h3><span aria-hidden="true">↗</span>
-    <p>{project.description}</p>
-    <ul>{project.tags.map(tag => <li>{tag}</li>)}</ul>
-  </div>
+  <svg class="icon" aria-hidden="true" viewBox="0 0 48 48">
+    {project.icon === 'browser' ? (
+      <path d="M3 7h42v34H3zM3 16h42M9 11.5h1m4 0h1m4 0h1M17 24l-5 5 5 5m14-10 5 5-5 5m-5-12-4 14"/>
+    ) : (
+      <path d="m24 4 21 11-21 11L3 15zM3 24l21 11 21-11M3 33l21 11 21-11"/>
+    )}
+  </svg>
+  <h3>{project.title}</h3>
+  <p>{project.description}</p>
+  <ul class="tags">{project.tags.map(tag => <li>{tag}</li>)}</ul>
 </a>
 
 <style>
-  .project-card { display: block }
-  .project-visual { height: 390px; padding: 24px; position: relative; display: flex; justify-content: space-between; overflow: hidden }
-  .primary { background: var(--project-primary); color: var(--contrast-text) }
-  .secondary { background: var(--project-secondary); color: var(--text); border: 1px solid var(--line) }
-  .project-visual strong { position: absolute; font-family: var(--serif), serif; font-size: 210px; line-height: 1; left: 50%; top: 52%; transform: translate(-50%, -50%); font-weight: 400 }
-  .project-status { font-size: 12px; text-transform: uppercase; letter-spacing: .12em }
-  .project-copy { display: grid; grid-template-columns: 1fr auto; padding: 24px 0 }
-  .project-copy h3 { font-size: 25px; margin-bottom: 8px }
-  .project-copy > span { color: var(--lime); font-size: 22px }
-  .project-copy p { grid-column: 1/-1; color: var(--muted); max-width: 520px }
-  ul { grid-column: 1/-1; display: flex; gap: 8px; list-style: none; padding: 0; margin: 8px 0 }
-  li { border: 1px solid var(--line); border-radius: 20px; padding: 4px 11px; color: var(--muted); font-size: 12px }
-  @media (max-width: 720px) { .project-visual { height: 300px } }
+  a { display: flex; flex-direction: column; padding: clamp(24px, 3.4vw, 44px); transition: background .2s }
+  a + a { border-left: 1px solid var(--line) }
+  a:hover, a:focus-visible { background: var(--surface) }
+  .meta { display: flex; align-items: center; justify-content: space-between; color: var(--muted); font: 12px/1.5 var(--mono); letter-spacing: .12em; text-transform: uppercase }
+  svg { width: 24px; stroke: var(--accent); stroke-width: 1.7; fill: none; stroke-linejoin: round }
+  .icon { width: 46px; margin: 44px 0 20px }
+  h3 { font-size: clamp(26px, 3vw, 36px); margin-bottom: 14px }
+  p { max-width: 48ch; color: var(--muted); margin-bottom: 28px }
+  .tags { margin-top: auto }
+  @media (max-width: 880px) {
+    a + a { border-left: 0; border-top: 1px solid var(--line) }
+    .icon { margin-top: 28px }
+  }
 </style>

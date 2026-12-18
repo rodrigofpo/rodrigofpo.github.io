@@ -1,107 +1,56 @@
 ---
-import type {CollectionEntry} from 'astro:content';
-import {formatPostDate} from '../../lib/dates';
+import type { CollectionEntry } from 'astro:content';
+import { formatPostDate } from '../../lib/dates';
 
 interface Props {
-    post: CollectionEntry<'blog'>;
-    variant?: 'compact' | 'complete';
-    index?: number;
+  post: CollectionEntry<'blog'>;
+  variant?: 'compact' | 'complete';
+  index?: number;
 }
 
-const {post, variant = 'compact', index} = Astro.props;
+const { post, variant = 'compact', index } = Astro.props;
 const complete = variant === 'complete';
+const { title, description, publishedAt, tags } = post.data;
 ---
 
 <a class:list={['post-row', variant]} href={`/blog/${post.id}/`}>
-    {complete && typeof index === 'number'
-        ? <span class="index">{String(index + 1).padStart(2, '0')}</span>
-        :
-            <time datetime={post.data.publishedAt.toISOString()}>{formatPostDate(post.data.publishedAt, 'short')}</time>}
-    <div>
-        {complete &&
-                <time datetime={post.data.publishedAt.toISOString()}>{formatPostDate(post.data.publishedAt)}</time>}
-        {complete ? <h2>{post.data.title}</h2> : <h3>{post.data.title}</h3>}
-        <p>{post.data.description}</p>
-        {complete &&
-                <ul>{post.data.tags.map(tag =>
-                        <li>{tag}</li>)}</ul>}
-    </div>
-    <span class="arrow" aria-hidden="true">↗</span>
+  <div class="meta">
+    {complete && index !== undefined && <span>{String(index + 1).padStart(2, '0')} /</span>}
+    <time datetime={publishedAt.toISOString()}>{formatPostDate(publishedAt, 'short')}</time>
+  </div>
+  <div class="copy">
+    {complete ? <h2>{title}</h2> : <h3>{title}</h3>}
+    <p>{description}</p>
+    {complete && tags.length > 0 && <ul class="tags">{tags.map(tag => <li>{tag}</li>)}</ul>}
+  </div>
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5H5m14 0v14" /></svg>
 </a>
 
 <style>
-    .post-row {
-        display: grid;
-        grid-template-columns: 160px 1fr auto;
-        gap: 24px;
-        align-items: start;
-        padding: 32px 0;
-        border-bottom: 1px solid var(--line);
-        transition: padding .2s
-    }
-
-    .post-row:hover {
-        padding-left: 10px
-    }
-
-    time, p, .index {
-        color: var(--muted);
-        font-size: 14px
-    }
-
-    h3, h2 {
-        font-size: 22px;
-        margin: 0 0 6px
-    }
-
-    p {
-        margin: 0
-    }
-
-    .arrow {
-        color: var(--lime);
-        font-size: 20px
-    }
-
-    .complete {
-        grid-template-columns: 100px 1fr auto;
-        padding: 42px 0
-    }
-
-    .complete h2 {
-        font-family: var(--serif), serif;
-        font-size: 38px;
-        font-weight: 400;
-        margin: 8px 0
-    }
-
-    ul {
-        display: flex;
-        gap: 8px;
-        list-style: none;
-        padding: 0;
-        margin: 8px 0
-    }
-
-    li {
-        border: 1px solid var(--line);
-        border-radius: 20px;
-        padding: 4px 11px;
-        color: var(--muted);
-        font-size: 12px
-    }
-
-    @media (max-width: 720px) {
-        .post-row, .complete {
-            grid-template-columns: 1fr auto
-        }
-
-        .post-row > time, .index {
-            grid-column: 1/-1
-        }
-
-        .post-row > div {
-            grid-column: 1
-        }
-    }
+  .post-row {
+    display: grid;
+    grid-template-columns: minmax(170px, 19%) minmax(0, 1fr) auto;
+    align-items: start;
+    gap: 32px;
+    padding: 36px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .complete { padding: 48px 0 }
+  .meta { display: flex; flex-wrap: wrap; gap: 14px; padding-top: 5px; color: var(--muted); font: 12px/1.6 var(--mono); text-transform: uppercase; letter-spacing: .06em }
+  .meta span { color: var(--highlight) }
+  .copy { max-width: 760px; overflow-wrap: anywhere }
+  h2, h3 { margin: 0 0 10px; line-height: 1.16; letter-spacing: -.035em; transition: color .2s }
+  h2 { font-size: clamp(24px, 3vw, 36px) }
+  h3 { font-size: clamp(22px, 2.4vw, 28px) }
+  p { color: var(--muted); margin: 0; text-wrap: pretty }
+  .tags { margin-top: 20px }
+  svg { width: 26px; stroke: var(--accent); stroke-width: 1.6; stroke-linejoin: round; fill: none; transition: transform .2s }
+  a:hover :is(h2, h3) { color: var(--highlight) }
+  a:hover svg { transform: translate(2px, -2px) }
+  @media (max-width: 880px) {
+    .post-row { grid-template-columns: 1fr auto; gap: 16px; padding-block: 28px }
+    .meta { padding: 0 }
+    .copy { grid-column: 1/-1 }
+    svg { grid-area: 1/2; width: 21px }
+  }
 </style>

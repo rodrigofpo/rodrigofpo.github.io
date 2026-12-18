@@ -1,103 +1,72 @@
----
----
 <script>
   async function initMermaid() {
-    const rawBlocks = document.querySelectorAll<HTMLElement>(
-      'pre[data-language="mermaid"], pre.astro-code[data-language="mermaid"], pre:has(code.language-mermaid)'
+    const blocks = document.querySelectorAll<HTMLElement>(
+      'pre[data-language="mermaid"], pre:has(code.language-mermaid)'
     );
-    if (rawBlocks.length === 0) return;
+    if (!blocks.length) return;
 
-    const { default: mermaid } = await import('mermaid');
+    const [{ default: mermaid }] = await Promise.all([import('mermaid'), document.fonts.ready]);
+    const diagrams = Array.from(blocks, (block, index) => {
+      const wrapper = document.createElement('div');
+      wrapper.className = 'mermaid-wrapper';
+      wrapper.setAttribute('role', 'region');
+      wrapper.setAttribute('aria-label', `Diagrama ${index + 1}`);
+      block.before(wrapper);
+      wrapper.append(block);
+      return { wrapper, code: block.textContent?.trim() ?? '' };
+    });
 
-    const renderMermaid = async () => {
-      const isDark = document.documentElement.dataset.theme === 'dark';
+    let revision = 0;
+    async function renderDiagrams() {
+      const current = ++revision;
+      const root = document.documentElement;
+      const styles = getComputedStyle(root);
+      const token = (name: string) => styles.getPropertyValue(name).trim();
+      const surface = token('--surface');
+      const text = token('--text');
 
       mermaid.initialize({
         startOnLoad: false,
         theme: 'base',
-        themeVariables: isDark
-          ? {
-              darkMode: true,
-              background: '#191a16',
-              primaryColor: '#252620',
-              primaryTextColor: '#f2f0e8',
-              primaryBorderColor: '#c9ff4a',
-              lineColor: '#c9ff4a',
-              secondaryColor: '#191a16',
-              tertiaryColor: '#11120f',
-              textColor: '#f2f0e8',
-              mainBkg: '#191a16',
-              nodeBorder: '#30312b',
-              clusterBkg: '#191a16',
-              clusterBorder: '#30312b',
-              titleColor: '#f2f0e8',
-              edgeLabelBackground: '#191a16',
-              fontFamily: "'DM Sans', Arial, sans-serif",
-            }
-          : {
-              darkMode: false,
-              background: '#e9ecdf',
-              primaryColor: '#e4e9da',
-              primaryTextColor: '#161810',
-              primaryBorderColor: '#527800',
-              lineColor: '#527800',
-              secondaryColor: '#e9ecdf',
-              tertiaryColor: '#f5f6ef',
-              textColor: '#161810',
-              mainBkg: '#e9ecdf',
-              nodeBorder: '#cdd2c2',
-              clusterBkg: '#e9ecdf',
-              clusterBorder: '#cdd2c2',
-              titleColor: '#161810',
-              edgeLabelBackground: '#f5f6ef',
-              fontFamily: "'DM Sans', Arial, sans-serif",
-            },
+        flowchart: { useMaxWidth: false, nodeSpacing: 24, rankSpacing: 36 },
+        themeVariables: {
+          darkMode: root.dataset.theme === 'dark',
+          background: surface,
+          primaryColor: token('--bg'),
+          primaryTextColor: text,
+          primaryBorderColor: token('--accent'),
+          lineColor: token('--highlight'),
+          secondaryColor: surface,
+          tertiaryColor: surface,
+          textColor: text,
+          mainBkg: token('--bg'),
+          nodeBorder: token('--accent'),
+          clusterBkg: surface,
+          clusterBorder: token('--muted'),
+          titleColor: text,
+          edgeLabelBackground: surface,
+          fontFamily: token('--sans'),
+          fontSize: '15px',
+        },
       });
 
-      const wrappers = document.querySelectorAll<HTMLElement>('.mermaid-wrapper');
-      let idCounter = 0;
-      for (const wrapper of wrappers) {
-        const code = wrapper.dataset.code;
-        if (!code) continue;
+      for (const [index, { wrapper, code }] of diagrams.entries()) {
+        if (current !== revision) return;
         try {
-          const id = `mermaid-${Date.now()}-${idCounter++}`;
-          const { svg } = await mermaid.render(id, code);
+          const { svg } = await mermaid.render(`diagram-${current}-${index}`, code);
+          if (current !== revision) return;
           wrapper.innerHTML = svg;
-        } catch (err) {
-          console.error('Falha ao renderizar diagrama Mermaid:', err);
+          wrapper.tabIndex = 0;
+        } catch (error) {
+          console.error('Falha ao renderizar diagrama Mermaid:', error);
         }
       }
-    };
+    }
 
-    rawBlocks.forEach((block) => {
-      const pre = block.tagName.toLowerCase() === 'pre' ? block : block.closest('pre');
-      if (!pre || pre.dataset.processed === 'true') return;
-
-      const code = pre.textContent?.trim() ?? '';
-      const wrapper = document.createElement('div');
-      wrapper.className = 'mermaid-wrapper';
-      wrapper.dataset.code = code;
-
-      pre.dataset.processed = 'true';
-      pre.replaceWith(wrapper);
-    });
-
-    await renderMermaid();
-
-    const observer = new MutationObserver((mutations) => {
-      for (const mutation of mutations) {
-        if (mutation.attributeName === 'data-theme') {
-          renderMermaid();
-          break;
-        }
-      }
-    });
-
-    observer.observe(document.documentElement, {
-      attributes: true,
-      attributeFilter: ['data-theme'],
-    });
+    const observer = new MutationObserver(renderDiagrams);
+    observer.observe(document.documentElement, { attributeFilter: ['data-theme'] });
+    await renderDiagrams();
   }
-
-  initMermaid();
+  // O bloco de código continua disponível se a biblioteca não carregar.
+  initMermaid().catch(error => console.error('Falha ao carregar Mermaid:', error));
 </script>

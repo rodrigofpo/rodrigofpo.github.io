@@ -1,0 +1,68 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { formatPostDate } from '../../lib/dates';
+
+interface Props { post: CollectionEntry<'blog'> }
+const { post } = Astro.props;
+const agv = post.id === 'construindo-o-agv';
+const date = post.data.publishedAt;
+---
+
+<a class="featured" href={`/blog/${post.id}/`}>
+  <div class="meta">
+    <span>
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M5 2h9l5 5v15H5z M14 2v6h5M8 12h8M8 16h6" />
+      </svg>
+      Último artigo
+    </span>
+    <time datetime={date.toISOString()}>{formatPostDate(date, 'numeric')}</time>
+  </div>
+  {agv && <img src="/agv-core.svg" alt="" width="480" height="300" />}
+  <div class="summary">
+    <h2>{agv ? 'Construindo o AGV' : post.data.title}</h2>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5H5m14 0v14" /></svg>
+    <p>{agv ? 'Arquitetura de plugins com apoio de IA' : post.data.description}</p>
+  </div>
+</a>
+
+<style>
+  .featured {
+    display: block;
+    min-width: 0;
+    padding: clamp(20px, 2.2vw, 32px);
+    border: 1px solid var(--line);
+    background: var(--surface);
+    transition: border-color .25s;
+  }
+  .featured:hover { border-color: var(--accent) }
+  .meta, .meta span { display: flex; align-items: center; gap: 10px; flex-wrap: wrap }
+  .meta {
+    justify-content: space-between;
+    color: var(--muted);
+    font: 500 12px/1.5 var(--mono);
+    letter-spacing: .05em;
+  }
+  .meta span { text-transform: uppercase; letter-spacing: .14em }
+  svg { width: 18px; fill: none; stroke: var(--accent); stroke-width: 1.6; stroke-linejoin: round }
+  img { display: block; width: 100%; margin-block: 20px }
+  .summary {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 4px 10px;
+    padding-top: 22px;
+    border-top: 1px solid var(--line);
+  }
+  .meta + .summary { margin-top: 32px }
+  .summary svg { width: 26px; transition: transform .25s }
+  .featured:hover .summary svg { transform: translate(2px, -2px) }
+  h2 { font-size: clamp(22px, 2.15vw, 30px); font-weight: 550; letter-spacing: -.04em; line-height: 1.25; margin: 0 }
+  p { grid-column: 1/-1; color: var(--muted); font-size: 15px; margin: 0 }
+  @media (max-width: 500px) {
+    .meta { font-size: 10px }
+    .summary { padding-top: 16px }
+    .summary svg { width: 21px }
+    p { font-size: 14px }
+  }
+</style>
